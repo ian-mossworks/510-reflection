@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <title>501 Reflection</title>
+    <script type="module" crossorigin src="/510-reflection/assets/index-zFc9w3cL.js"></script>
+    <link rel="stylesheet" crossorigin href="/510-reflection/assets/index-CH8YE72e.css">
+  </head>
+  <body>
+    <!-- navbar -->
+  <nav class="navbar bg-body-tertiary border-bottom">
+    <div class="container-fluid flex-column gap-2">
+      <div id="letters" class="addressing-letters"></div>
+      <div class="d-flex align-items-center gap-2 w-100" style="max-width: 420px;">
+        <span class="small text-body-secondary">Anxiety</span>
+        <div class="progress flex-grow-1" id="anxietyMeter" role="progressbar" aria-label="Anxiety"
+            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height: 10px;">
+          <div class="progress-bar bg-success" id="anxietyBar" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="game"></main>
+
+    <!-- intro modal -->
+    <div class="modal fade" id="welcomeModal" tabindex="-1" aria-labelledby="welcomeModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="welcomeModalLabel">Welcome</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>Find all ten ADDRESSING factors. Intrusive thoughts will drift in the way, but you can engage with them to have them disappear for a bit.</p>
+            <p>The more factors you find, and the faster you find them, the higher your anxiety will go.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-success" data-bs-dismiss="modal">Got it</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- win modal -->
+    <div class="modal fade" id="winModal" tabindex="-1" aria-labelledby="winModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-body p-4">
+            <h2 class="h4" id="winModalLabel">All ten found</h2>
+            <p class="mb-0" id="winStats"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
