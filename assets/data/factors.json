@@ -1,0 +1,12 @@
+[
+  { "letter": "A", "name": "Age & Generation" },
+  { "letter": "D", "name": "Developmental Disability" },
+  { "letter": "D", "name": "Disability (Acquired)" },
+  { "letter": "R", "name": "Religion" },
+  { "letter": "E", "name": "Ethnicity & Race" },
+  { "letter": "S", "name": "Socioeconomic Status" },
+  { "letter": "S", "name": "Sexual Orientation" },
+  { "letter": "I", "name": "Indigenous Heritage" },
+  { "letter": "N", "name": "National Origin & Language" },
+  { "letter": "G", "name": "Gender" }
+]

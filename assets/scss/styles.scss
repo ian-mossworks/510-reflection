@@ -1,1 +1,121 @@
+$accent: #3d6b5a;
+
+$success: $accent;
+$body-bg: #f4f1ea;
+$body-color: #2b2a28;
+
 @import "bootstrap/scss/bootstrap";
+
+:root {
+  --accent: #{$accent};
+}
+
+html, body { height: 100%; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#game {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.addressing-letters {
+  display: flex;
+  gap: 0.15em;
+  font-family: "Arial Black", Impact, sans-serif;
+  font-weight: 900;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.nav-letter {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--accent);
+  transition: color 0.35s ease;
+  cursor: default;
+
+  &.filled {
+    color: var(--accent);
+    animation: letter-pop 0.4s ease;
+  }
+}
+
+@keyframes letter-pop {
+  50% { transform: scale(1.25); }
+}
+
+#anxietyBar { transition: none; }
+
+.factor {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 220px;
+  padding: 8px 14px 8px 8px;
+  background: #fff;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+
+  &:hover { transform: scale(1.04); }
+
+  .letter {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+  }
+
+  &.found {
+    background: var(--accent);
+    color: #fff;
+    cursor: default;
+    transform: none;
+
+    .letter {
+      background: #fff;
+      color: var(--accent);
+    }
+  }
+}
+
+.thought {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 190px;
+  padding: 22px 28px 46px;
+  background: url("../images/thought-bubble.svg") center / 100% 100% no-repeat;
+  color: #2b2a28;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.15));
+  will-change: transform;
+  transition: opacity 0.4s;
+
+  &.cleared {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
