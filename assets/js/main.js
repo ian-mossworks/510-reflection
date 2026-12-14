@@ -63,7 +63,7 @@ const buildLetters = () => {
 const raiseAnxiety = () => {
   const now = Date.now();
   const secondsSinceLastFind = (now - lastFindTime) / 1000;
-  const quickness = clamp(1 - secondsSinceLastFind / QUICK_FIND_SECONDS, 0, 1); // 1 = instant, 0 = slow
+  const quickness = clamp(1 - secondsSinceLastFind / QUICK_FIND_SECONDS, 0, 1);
   anxietyTarget = Math.min(1, anxietyTarget + ANXIETY_PER_FIND + quickness * QUICK_FIND_BONUS);
   lastFindTime = now;
 };
@@ -242,7 +242,6 @@ const swerve = (thought, seconds) => {
   thought.velocityY = velocityX * sin + velocityY * cos;
 };
 
-// Keeps speed within limits so thoughts never stop or fly off
 const limitSpeed = (thought, minSpeed, maxSpeed) => {
   const speed = Math.hypot(thought.velocityX, thought.velocityY) || 1;
   const scale = clamp(speed, minSpeed, maxSpeed) / speed;
